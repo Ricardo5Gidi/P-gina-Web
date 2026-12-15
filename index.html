@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202923">
+  <meta name="description" content="Encuentra tu próximo hogar o una nueva oportunidad inmobiliaria en Guatemala.">
+  <title>Habitar | Bienes raíces en Guatemala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #202923;
+      --paper: #f6f3ec;
+      --sand: #d7bd98;
+      --white: #fffdf8;
+      --soft-white: rgba(255, 253, 248, .78);
+      --line: rgba(255, 253, 248, .38);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--white); font-family: var(--sans); }
+    button, a { font: inherit; }
+    a { color: inherit; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      overflow: hidden;
+      background: #384038;
+    }
+
+    .hero__photo, .hero__shade { position: absolute; inset: 0; z-index: -1; }
+    .hero__photo { width: 100%; height: 100%; object-fit: cover; object-position: 54% 51%; }
+    .hero__shade {
+      background:
+        linear-gradient(180deg, rgba(18, 24, 21, .62) 0%, rgba(18, 24, 21, .14) 25%, rgba(18, 24, 21, .16) 56%, rgba(18, 24, 21, .77) 100%),
+        linear-gradient(90deg, rgba(21, 28, 25, .4), rgba(21, 28, 25, .04) 58%, rgba(21, 28, 25, .14));
+    }
+
+    .site-header {
+      width: min(100% - 64px, 1440px);
+      margin: 0 auto;
+      padding: 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand__mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255, 253, 248, .8); border-radius: 50%; color: var(--white); font: 20px var(--serif); }
+    .brand__name { font-size: 14px; line-height: 1.05; letter-spacing: .19em; font-weight: 600; }
+    .brand__caption { display: block; margin-top: 5px; color: var(--soft-white); font-size: 8px; letter-spacing: .24em; font-weight: 500; }
+
+    .navigation { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+    .navigation a { position: relative; padding: 10px 0; color: var(--soft-white); text-decoration: none; font-size: 12px; letter-spacing: .08em; transition: color .2s ease; }
+    .navigation a::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: var(--sand); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .navigation a:hover, .navigation a:focus-visible { color: var(--white); }
+    .navigation a:hover::after, .navigation a:focus-visible::after { transform: scaleX(1); }
+
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: rgba(22, 29, 25, .27); color: var(--white); cursor: pointer; }
+    .menu-toggle svg { width: 20px; height: 20px; }
+
+    .hero__main { width: min(100% - 40px, 980px); margin: auto; padding: 50px 0 80px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 12px; color: #f0dfc8; font-size: 10px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; }
+    .eyebrow::before, .eyebrow::after { width: 28px; height: 1px; background: rgba(240, 223, 200, .75); content: ""; }
+    h1 { max-width: 880px; margin: 24px auto 18px; font: 400 clamp(42px, 6.5vw, 82px)/1.06 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    .hero__intro { max-width: 540px; margin: 0 auto; color: var(--soft-white); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.7; }
+
+    .actions { width: min(100% - 64px, 1180px); margin: 0 auto; padding: 0 0 34px; }
+    .actions__label { margin: 0 0 12px; color: rgba(255, 253, 248, .67); text-align: center; font-size: 9px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+    .actions__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .action {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: rgba(26, 33, 29, .18);
+      color: var(--white);
+      text-align: left;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+    .action:last-child { border-right: 0; }
+    .action:hover, .action:focus-visible, .action[aria-pressed="true"] { background: rgba(255, 253, 248, .95); color: var(--ink); }
+    .action__title { display: block; font-family: var(--serif); font-size: clamp(17px, 2vw, 23px); }
+    .action__detail { display: block; margin-top: 5px; color: inherit; opacity: .72; font-size: 10px; letter-spacing: .04em; }
+    .action__arrow { flex: none; width: 18px; height: 18px; }
+    .action__arrow path { stroke: currentColor; }
+    .action-status { min-height: 18px; margin: 10px 0 0; color: rgba(255, 253, 248, .8); text-align: center; font-size: 11px; }
+
+    .hero__footnote { position: absolute; right: 32px; bottom: 18px; color: rgba(255, 253, 248, .59); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+
+    @media (min-width: 761px) and (max-height: 700px) {
+      .hero__main { padding-top: 28px; padding-bottom: 45px; }
+      h1 { margin-top: 16px; font-size: clamp(42px, 5.8vw, 68px); }
+      .actions { padding-bottom: 22px; }
+      .action { min-height: 68px; }
+    }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 100svh; }
+      .hero__photo { object-position: 58% 50%; }
+      .hero__shade { background: linear-gradient(180deg, rgba(18, 24, 21, .69) 0%, rgba(18, 24, 21, .25) 33%, rgba(18, 24, 21, .35) 58%, rgba(18, 24, 21, .86) 100%); }
+      .site-header { width: calc(100% - 36px); padding: 16px 0; }
+      .brand__mark { width: 34px; height: 34px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .navigation { position: absolute; z-index: 2; top: 72px; right: 18px; left: 18px; display: none; padding: 10px; border: 1px solid rgba(255, 253, 248, .2); border-radius: 14px; background: rgba(27, 35, 30, .96); box-shadow: 0 16px 45px rgba(0, 0, 0, .2); }
+      .navigation.is-open { display: grid; gap: 0; }
+      .navigation a { padding: 14px 12px; border-bottom: 1px solid rgba(255, 253, 248, .11); font-size: 13px; }
+      .navigation a:last-child { border-bottom: 0; }
+      .navigation a::after { display: none; }
+      .hero__main { width: calc(100% - 36px); margin: 58px auto 36px; padding: 25px 0 12px; }
+      .eyebrow { font-size: 8px; letter-spacing: .2em; }
+      .eyebrow::before, .eyebrow::after { width: 17px; }
+      h1 { max-width: 520px; margin: 20px auto 14px; font-size: clamp(42px, 12vw, 62px); }
+      .hero__intro { max-width: 390px; font-size: 14px; }
+      .actions { width: calc(100% - 36px); padding: 0 0 34px; }
+      .actions__label { margin-bottom: 9px; text-align: left; font-size: 8px; }
+      .actions__grid { grid-template-columns: 1fr; border-bottom: 0; }
+      .action { min-height: 61px; padding: 12px 15px; border-right: 0; border-bottom: 1px solid var(--line); background: rgba(27, 35, 30, .38); }
+      .action:first-child { border-top: 1px solid var(--line); }
+      .action__title { font-size: 18px; }
+      .action__detail { display: inline; margin: 0 0 0 9px; font-size: 10px; }
+      .action-status { text-align: left; }
+      .hero__footnote { display: none; }
+    }
+
+    @media (max-width: 380px) {
+      .hero__main { margin-top: 42px; }
+      h1 { font-size: 40px; }
+      .hero__intro { font-size: 13px; }
+      .action { min-height: 58px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <img class="hero__photo" src="assets/hero-guatemala.jpg" alt="Sala amplia de una casa contemporánea con jardín y montañas al fondo" fetchpriority="high">
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="Habitar, inicio">
+          <span class="brand__mark" aria-hidden="true">H</span>
+          <span><span class="brand__name">HABITAR</span><span class="brand__caption">BIENES RAÍCES · GUATEMALA</span></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-navigation">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+
+        <nav class="navigation" id="main-navigation" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#comprar" data-intent-link="comprar">Comprar</a>
+          <a href="#rentar" data-intent-link="rentar">Rentar</a>
+          <a href="#propietarios" data-intent-link="propietarios">Propietarios</a>
+          <a href="#propietarios" data-intent-link="contacto">Contacto</a>
+        </nav>
+      </header>
+
+      <div class="hero__main">
+        <p class="eyebrow">Encuentra tu lugar en Guatemala</p>
+        <h1 id="hero-title">El espacio para<br>tu siguiente capítulo.</h1>
+        <p class="hero__intro">Hogares, espacios y oportunidades para acercarte a la vida que imaginas.</p>
+      </div>
+
+      <section class="actions" id="acciones" aria-label="Elige cómo podemos ayudarte">
+        <p class="actions__label">¿Qué estás buscando?</p>
+        <div class="actions__grid">
+          <button class="action" id="comprar" type="button" data-intent="comprar" aria-pressed="false">
+            <span><span class="action__title">Comprar</span><span class="action__detail">Encuentra tu próximo hogar</span></span>
+            <svg class="action__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="action" id="rentar" type="button" data-intent="rentar" aria-pressed="false">
+            <span><span class="action__title">Rentar</span><span class="action__detail">Explora opciones para vivir</span></span>
+            <svg class="action__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="action" id="propietarios" type="button" data-intent="propietarios" aria-pressed="false">
+            <span><span class="action__title">Soy propietario</span><span class="action__detail">Vende o renta tu propiedad</span></span>
+            <svg class="action__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="action-status" id="action-status" aria-live="polite"></p>
+      </section>
+      <span class="hero__footnote">Guatemala · Bienes raíces</span>
+    </section>
+  </main>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.navigation');
+    const actionButtons = [...document.querySelectorAll('.action')];
+    const actionStatus = document.querySelector('#action-status');
+    const intentLabels = {
+      comprar: 'Comprar',
+      rentar: 'Rentar',
+      propietarios: 'Vender o rentar una propiedad'
+    };
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+      navigation.classList.toggle('is-open', !isOpen);
+    });
+
+    function selectIntent(intent) {
+      const selected = actionButtons.find(button => button.dataset.intent === intent);
+      if (!selected) return;
+      actionButtons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+      actionStatus.textContent = `Seleccionaste: ${intentLabels[intent]}.`;
+    }
+
+    actionButtons.forEach(button => button.addEventListener('click', () => selectIntent(button.dataset.intent)));
+    document.querySelectorAll('[data-intent-link]').forEach(link => {
+      link.addEventListener('click', () => {
+        const intent = link.dataset.intentLink === 'contacto' ? 'propietarios' : link.dataset.intentLink;
+        selectIntent(intent);
+        navigation.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menú');
+      });
+    });
+  </script>
+</body>
+</html>
